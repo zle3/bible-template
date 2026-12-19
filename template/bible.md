@@ -128,7 +128,7 @@ mark it done with the date and commit, or move it to the changelog. -->
 naming the commit or PR.** A change that needs no section edit still gets a short row. If you cannot update this
 file in the same commit, send the main session the exact row.
 
-Check before reporting: `~/projects/bible-guide/scripts/bible-check.sh {{BIBLE_PATH}}`
+Check before reporting: `~/projects/bible-template/scripts/bible-check.sh {{BIBLE_PATH}}`
 
 <!-- The check reads the next two lines. Watched paths: folders or files (space-separated, relative to the repo root)
 whose changes must be recorded here; "." means the whole repo. Check from: commits before this date are ignored. -->
@@ -140,4 +140,4 @@ Check from: {{DATE}}
 
 | Date (Pacific) | Change | By |
 |---|---|---|
-| {{DATE}} | Bible created from the bible-guide template | main session |
+| {{DATE}} | Bible created from the bible template | main session |

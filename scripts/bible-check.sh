@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Freshness and safety check for a project bible (see the bible-guide README, "What the check looks at").
+# Freshness and safety check for a project bible (see the bible-template README, "What the check looks at").
 #
 #   bible-check.sh <bible.md> [repo]
 #

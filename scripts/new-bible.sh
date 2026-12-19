@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start a project bible from the bible-guide template.
+# Start a project bible from the bible template.
 #
 #   new-bible.sh <project-dir> [name]
 #

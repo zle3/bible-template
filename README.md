@@ -1,4 +1,4 @@
-# Bible guide
+# Bible template
 
 A "bible" is one file per project that says everything an agent (or the owner) needs to know before touching it:
 what the project is, what is live and what is only planned, the rules, the owner's decisions, what is still open,
@@ -56,16 +56,24 @@ A one-off script or a throwaway experiment does not need one.
 10. **Live vs planned.** The status table at the top says plainly what is running today and what is only planned
     or half built. An agent must never mistake a plan for something live.
 
+## Get it
+
+```sh
+git clone https://github.com/zle3/bible-template.git ~/projects/bible-template
+```
+
+The check script needs bash 4 or newer. macOS ships bash 3.2: run `brew install bash` first.
+
 ## Start one in 3 steps
 
-1. **Create it:** `~/projects/bible-guide/scripts/new-bible.sh ~/projects/<project>`
+1. **Create it:** `~/projects/bible-template/scripts/new-bible.sh ~/projects/<project>`
    This copies the template to the project's `docs/` (or `design/` if the project has that folder) as
    `<project>-bible.md`, fills the name and date, and adds the "read the bible first" lines to the project's
    AGENTS.md or CLAUDE.md (if one exists; it never overwrites, and running it twice adds nothing).
 2. **Fill it:** have an agent fill each section from the project's docs, code and git history, citing a source for
    each fact, then commit it. Set the "Watched paths" line in the last section to the folders whose changes must be
    recorded.
-3. **Keep it checked:** run `~/projects/bible-guide/scripts/bible-check.sh <path to the bible>` before reporting
+3. **Keep it checked:** run `~/projects/bible-template/scripts/bible-check.sh <path to the bible>` before reporting
    any work, and add it to a nightly job if the project has one. It fails, in plain words, when a section is
    missing, a secret-looking value or IP address is in the file, or recent commits are not recorded.
 
