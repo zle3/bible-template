@@ -96,6 +96,8 @@ The check script needs bash 4 or newer. macOS ships bash 3.2: run `brew install 
 - **Changelog date:** the newest changelog date is not older than the newest commit to the watched paths.
 - **Every change recorded:** each commit to the watched paths since the "Check from" date either changed the bible
   in the same commit or is named in it by short commit id (`a1b2c3d`, or a range `a1b2c3d..e4f5a6b`).
+  Older changelog rows may move to `<name>-history.md` next to the bible: a commit named there counts too. The other
+  checks, the one for secrets included, do not read that file.
 
 Settings (optional): `BIBLE_REF` (default `HEAD`; use `origin/main` to check what is pushed), `BIBLE_TZ`
 (default `America/Los_Angeles`).
