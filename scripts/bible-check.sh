@@ -11,6 +11,8 @@
 #   3. The newest changelog date is not older than the newest commit to the watched paths.
 #   4. Every commit to the watched paths since "Check from:" changed the bible in the same commit, or is named
 #      in it by short commit id ("a1b2c3d") or inside a range ("a1b2c3d..e4f5a6b", both ends included).
+#      Older changelog rows may live next to the bible in <name>-history.md; a commit named there counts too.
+#      The other checks do not read that file.
 # The bible's "Watched paths:" line (default ".") and "Check from:" line (default: the bible's first commit date)
 # set the scope. Commits that changed only the bible are never counted.
 # Env: BIBLE_REF (default HEAD; e.g. origin/main checks what is pushed, and the bible is read from that ref when it
@@ -41,10 +43,13 @@ case "$BIBLE_ABS" in "$REPO"/*) REL="${BIBLE_ABS#"$REPO"/}" ;; esac
 if [[ -n "$REL" && "$REF" != "HEAD" ]]; then
   text="$(git -C "$REPO" show "$REF:$REL" 2>/dev/null)" || { echo "bible-check: $REL is not on $REF (push it first)"; exit 2; }
   where="$REF:$REL"
+  history="$(git -C "$REPO" show "$REF:${REL%.md}-history.md" 2>/dev/null)"
 else
   text="$(cat "$BIBLE_ABS")"
   where="$BIBLE"
+  history="$(cat "${BIBLE_ABS%.md}-history.md" 2>/dev/null)"
 fi
+named_in="$text"$'\n'"$history"   # used only for "is this commit named" (check 4)
 
 problems=()
 
@@ -120,14 +125,15 @@ else
     fi
   fi
 
-  # Commit ids named in the bible: every 7-character prefix of a hex word, plus every commit inside an a..b range.
+  # Commit ids named in the bible or its history file: every 7-character prefix of a hex word, plus every commit
+  # inside an a..b range.
   declare -A seen=()
-  while read -r h; do [[ -n "$h" ]] && seen["${h:0:7}"]=1; done < <(grep -oE '\b[0-9a-f]{7,40}\b' <<<"$text" | sort -u)
+  while read -r h; do [[ -n "$h" ]] && seen["${h:0:7}"]=1; done < <(grep -oE '\b[0-9a-f]{7,40}\b' <<<"$named_in" | sort -u)
   while IFS=. read -r a _ b; do
     [[ -z "$a" || -z "$b" ]] && continue
     seen["${a:0:7}"]=1
     while read -r h; do seen["$h"]=1; done < <(git -C "$REPO" rev-list --abbrev-commit --abbrev=7 "$a..$b" 2>/dev/null)
-  done < <(grep -oE '\b[0-9a-f]{7,40}\.\.[0-9a-f]{7,40}\b' <<<"$text" | sort -u)
+  done < <(grep -oE '\b[0-9a-f]{7,40}\.\.[0-9a-f]{7,40}\b' <<<"$named_in" | sort -u)
 
   while IFS=$'\t' read -r sha date subj; do
     [[ -z "$sha" ]] && continue
